@@ -1,0 +1,31 @@
+﻿@model IList<Person>
+@{
+    ViewData["Title"] = "People Management";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<table class="table table-dark table-striped">
+    <thead>
+        <tr>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var person in Model)
+        {
+            <tr>
+                <td>@person.FirstName</td>
+                <td>@person.LastName</td>
+                <td>
+                    @if (!string.IsNullOrWhiteSpace(person.Email))
+                    {
+                        <a href="mailto:@person.Email">@person.Email</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
